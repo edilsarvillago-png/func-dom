@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Interactiva: Funciones, Dominio, Rango y Gráficas Básicas | Colegio Montano</title>
+  <!-- KaTeX para renderizado matemático de alta precisión -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}] });"></script>
+  <style>
+    :root {
+      --azul-principal: #1269A8;
+      --amarillo-brillante: #F7D615;
+      --verde-grisaceo: #54887D;
+      --azul-claro: #88B5C7;
+      --verde-oliva: #A6B046;
+      --blanco-suave: #F2F5E9;
+      --texto-oscuro: #1E293B;
+      --texto-suave: #475569;
+      --blanco: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--blanco-suave);
+      color: var(--texto-oscuro);
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    /* Marco Principal de la Pizarra Digital */
+    .pizarra-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      background-color: var(--blanco);
+      border: 3px solid var(--amarillo-brillante);
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(18, 105, 168, 0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Encabezado Institucional */
+    .pizarra-header {
+      background: linear-gradient(135deg, var(--azul-principal) 0%, #0d5082 100%);
+      color: var(--blanco);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 4px solid var(--amarillo-brillante);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-institucional {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      background-color: var(--blanco);
+      border-radius: 10px;
+      padding: 4px;
+      border: 2px solid var(--amarillo-brillante);
+    }
+
+    .header-titles h1 {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      margin-bottom: 4px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+
+    .badge-grado {
+      background-color: var(--verde-oliva);
+      color: var(--blanco);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .badge-area {
+      background-color: rgba(255, 255, 255, 0.16);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* Botón de Pantalla Completa */
+    .btn-fullscreen {
+      background-color: var(--amarillo-brillante);
+      color: #0f2942;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-fullscreen:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.24);
+    }
+
+    /* Navegación por Pestañas */
+    .tabs-nav {
+      display: flex;
+      background-color: var(--blanco-suave);
+      border-bottom: 2px solid var(--azul-claro);
+      overflow-x: auto;
+      padding: 8px 16px 0 16px;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background-color: transparent;
+      color: var(--azul-principal);
+      border: 2px solid transparent;
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: rgba(136, 181, 199, 0.25);
+    }
+
+    .tab-btn.active {
+      background-color: var(--azul-principal);
+      color: var(--blanco);
+      border-color: var(--azul-principal);
+    }
+
+    /* Contenedor de Secciones */
+    .tab-content-area {
+      padding: 24px;
+      background-color: var(--blanco);
+      min-height: 540px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tipografía y Tarjetas de Contenido */
+    .section-title {
+      color: var(--azul-principal);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--amarillo-brillante);
+    }
+
+    .section-intro {
+      color: var(--texto-suave);
+      margin-bottom: 20px;
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background-color: var(--blanco);
+      border: 1.5px solid var(--verde-grisaceo);
+      border-left: 6px solid var(--verde-grisaceo);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(84, 136, 125, 0.08);
+    }
+
+    .card h3 {
+      color: var(--verde-grisaceo);
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .formula-box {
+      background: linear-gradient(135deg, var(--blanco-suave) 0%, #e6eed8 100%);
+      border: 2px solid var(--verde-oliva);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      font-size: 1rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    /* Catálogo de Gráficas Básicas */
+    .graficas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .grafica-card {
+      background-color: var(--blanco-suave);
+      border: 1.5px solid var(--azul-claro);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .grafica-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(18, 105, 168, 0.12);
+    }
+
+    .grafica-card h4 {
+      color: var(--azul-principal);
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .grafica-ecuacion {
+      font-weight: 700;
+      color: var(--verde-grisaceo);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .svg-plano {
+      width: 170px;
+      height: 140px;
+      background-color: var(--blanco);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .grafica-datos {
+      font-size: 0.83rem;
+      color: var(--texto-oscuro);
+      width: 100%;
+      text-align: left;
+      background-color: var(--blanco);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border-left: 3px solid var(--verde-oliva);
+    }
+
+    .tabla-parametros {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.93rem;
+    }
+
+    .tabla-parametros th {
+      background-color: var(--azul-principal);
+      color: var(--blanco);
+      text-align: left;
+      padding: 10px 12px;
+    }
+
+    .tabla-parametros td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .tabla-parametros tr:nth-child(even) {
+      background-color: var(--blanco-suave);
+    }
+
+    /* Etiquetas de Nivel */
+    .nivel-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0 12px 0;
+    }
+
+    .nivel-tag {
+      background-color: var(--verde-oliva);
+      color: var(--blanco);
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .nivel-tag.intermedio {
+      background-color: var(--verde-grisaceo);
+    }
+
+    .nivel-tag.avanzado {
+      background-color: var(--azul-principal);
+    }
+
+    /* Tarjetas de Ejemplos, Ejercicios y Evaluación */
+    .item-card {
+      background-color: rgba(136, 181, 199, 0.16);
+      border: 1.5px solid var(--azul-claro);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+
+    .item-enunciado {
+      font-weight: 600;
+      color: var(--texto-oscuro);
+      margin-bottom: 12px;
+    }
+
+    .item-numero {
+      display: inline-block;
+      background-color: var(--azul-principal);
+      color: var(--blanco);
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-right: 8px;
+      font-size: 0.85rem;
+    }
+
+    .btn-solucion {
+      background-color: var(--azul-principal);
+      color: var(--blanco);
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-solucion:hover {
+      background-color: #0d5082;
+    }
+
+    .solucion-box {
+      display: none;
+      margin-top: 12px;
+      background-color: var(--blanco);
+      border-left: 4px solid var(--verde-oliva);
+      border-radius: 6px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      box-shadow: inset 0 0 0 1px rgba(166, 176, 70, 0.4);
+    }
+
+    .solucion-box.visible {
+      display: block;
+    }
+
+    .solucion-box p {
+      margin-bottom: 6px;
+    }
+
+    .resultado-final {
+      display: inline-block;
+      margin-top: 6px;
+      background-color: var(--blanco-suave);
+      border: 1px solid var(--verde-oliva);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--azul-principal);
+    }
+
+    /* Tarjetas de Reflexión */
+    .reflexion-card {
+      background-color: var(--blanco-suave);
+      border: 1.5px solid var(--verde-grisaceo);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .reflexion-card h4 {
+      color: var(--azul-principal);
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+    }
+
+    .pista-reflexion {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--verde-grisaceo);
+      font-style: italic;
+    }
+
+    /* Pie de navegación entre pestañas */
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background-color: var(--blanco-suave);
+      border-top: 1.5px solid var(--azul-claro);
+    }
+
+    .btn-nav-step {
+      background-color: var(--verde-grisaceo);
+      color: var(--blanco);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-nav-step:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .progreso-texto {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--azul-principal);
+    }
+
+    /* Ajustes para modo pantalla completa */
+    .pizarra-container:fullscreen {
+      max-width: 100%;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pizarra-container" id="pizarra">
+    <!-- Encabezado Institucional -->
+    <header class="pizarra-header">
+      <div class="header-brand">
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s"
+          alt="Logo Colegio Montano"
+          class="logo-institucional"
+        />
+        <div class="header-titles">
+          <h1>Guía Interactiva: Funciones, Dominio, Rango y Gráficas Básicas</h1>
+          <div class="header-meta">
+            <span class="badge-grado">Quinto Bachillerato</span>
+            <span class="badge-area">Matemática &bull; Precálculo y Análisis Funcional</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn-fullscreen" id="btnFullscreen" type="button" onclick="togglePantallaCompleta()">
+        &#x26F6; Pantalla completa
+      </button>
+    </header>
+
+    <!-- Navegación Horizontal por Pestañas -->
+    <nav class="tabs-nav" role="tablist" aria-label="Secciones de la guía">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="teoria">1. Teoría</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="ejemplos">2. Ejemplos</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="ejercicios">3. Ejercicios</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="reflexion">4. Reflexión</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="evaluacion">5. Evaluación</button>
+    </nav>
+
+    <!-- Área de Contenido -->
+    <main class="tab-content-area">
+
+      <!-- ==================== PESTAÑA 1: TEORÍA ==================== -->
+      <section id="teoria" class="tab-panel active" role="tabpanel">
+        <h2 class="section-title">Concepto de Función, Dominio, Rango y Catálogo de Gráficas Básicas</h2>
+        <p class="section-intro">
+          Una <strong>función</strong> $f: A \to B$ es una regla de correspondencia que asigna a cada elemento $x$ de un conjunto de partida $A$ <strong>exactamente un</strong> elemento $y = f(x)$ de un conjunto de llegada $B$.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Dominio y Rango (Recorrido)</h3>
+            <p><strong>Dominio ($\text{Dom}(f)$):</strong> Conjunto de todos los números reales $x$ para los cuales la expresión $f(x)$ está bien definida en $\mathbb{R}$.</p>
+            <p style="margin-top:8px;"><strong>Rango ($\text{Ran}(f)$):</strong> Conjunto de todos los valores resultantes $y = f(x)$ cuando $x$ recorre todo el dominio.</p>
+            <div class="formula-box">
+              <strong>Prueba de la Recta Vertical:</strong><br/>
+              Una curva en el plano cartesiano representa una función si y solo si ninguna recta vertical interseca la gráfica en más de un punto.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Reglas Algebraicas para Hallar el Dominio Natural</h3>
+            <table class="tabla-parametros">
+              <thead>
+                <tr>
+                  <th>Estructura en $f(x)$</th>
+                  <th>Restricción en $\mathbb{R}$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Polinomios: $P(x)$</td>
+                  <td>Sin restricción: $\text{Dom}(f) = (-\infty, \infty)$</td>
+                </tr>
+                <tr>
+                  <td>Fracción racional: $\dfrac{P(x)}{Q(x)}$</td>
+                  <td>Denominador distinto de cero: $Q(x) \neq 0$</td>
+                </tr>
+                <tr>
+                  <td>Radical de índice par: $\sqrt[2n]{g(x)}$</td>
+                  <td>Radicando no negativo: $g(x) \ge 0$</td>
+                </tr>
+                <tr>
+                  <td>Radical par en denominador: $\dfrac{1}{\sqrt[2n]{g(x)}}$</td>
+                  <td>Radicando estrictamente positivo: $g(x) &gt; 0$</td>
+                </tr>
+                <tr>
+                  <td>Logaritmo: $\log_b(g(x))$ o $\ln(g(x))$</td>
+                  <td>Argumento estrictamente positivo: $g(x) &gt; 0$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>3. Catálogo de las 8 Formas Básicas de Gráficas de Funciones (Funciones Madre)</h3>
+          <p>Dominar estas ocho gráficas elementales permite identificar de inmediato el comportamiento, simetría, dominio y rango de cualquier función elemental.</p>
+
+          <div class="graficas-grid">
+            <!-- 1. Constante -->
+            <div class="grafica-card">
+              <h4>1. Función Constante</h4>
+              <div class="grafica-ecuacion">$f(x) = c$</div>
+              <svg class="svg-plano" viewBox="0 0 160 130" aria-label="Gráfica función constante">
+                <line x1="10" y1="65" x2="150" y2="65" stroke="#94a3b8" stroke-width="1.2"/>
+                <line x1="80" y1="10" x2="80" y2="120" stroke="#94a3b8" stroke-width="1.2"/>
+                <line x1="15" y1="40" x2="145" y2="40" stroke="#1269A8" stroke-width="2.5"/>
+                <circle cx="80" cy="40" r="3.5" fill="#F7D615" stroke="#1269A8" stroke-width="1.5"/>
+              </svg>
+              <div class="grafica-datos">
+                <strong>Dom:</strong> $(-\infty, \infty)$<br/>
+                <strong>Ran:</strong> $\{c\}$<br/>
+                <strong>Forma:</strong> Recta horizontal a altura $c$.
+              </div>
+            </div>
+
+            <!-- 2. Identidad / Lineal -->
+            <div class="grafica-card">
+              <h4>2. Función Identidad</h4>
+              <div class="grafica-ecuacion">$f(x) = x$</div>
+              <svg class="svg-plano" viewBox="0 0 160 130" aria-label="Gráfica función identidad">
+                <line x1="10" y1="65" x2="150" y2="65" stroke="#94a3b8" stroke-width="1.2"/>
+                <line x1="80" y1="10" x2="80" y2="120" stroke="#94a3b8" stroke-width="1.2"/>
+                <line x1="25" y1="120" x2="135" y2="10" stroke="#1269A8" stroke-width="2.5"/>
+                <circle cx="80" cy="65" r="3.5" fill="#F7D615" stroke="#1269A8" stroke-width="1.5"/>
+              </svg>
+              <div class="grafica-datos">
+                <strong>Dom:</strong> $(-\infty, \infty)$<br/>
+                <strong>Ran:</strong> $(-\infty, \infty)$<br/>
+                <strong>Forma:</strong> Recta a $45^\circ$ por el origen.
+              </div>
+            </div>
+
+            <!-- 3. Cuadrática -->
+            <div class="grafica-card">
+              <h4>3. Función Cuadrática</h4>
+              <div class="grafica-ecuacion">$f(x) = x^2$</div>
+              <svg class="svg-plano" viewBox="0 0 160 130" aria-label="Gráfica función cuadrática">
+                <line x1="10" y1="105" x2="150" y2="105" stroke="#94a3b8" stroke-width="1.2"/>
+                <line x1="80" y1="10" x2="80" y2="120" stroke="#94a3b8" stroke-width="1.2"/>
+                <path d="M 35 15 Q 80 195 125 15" fill="none" stroke="#1269A8" stroke-width="2.5"/>
+                <circle cx="80" cy="105" r="3.5" fill="#F7D615" stroke="#1269A8" stroke-width="1.5"/>
+              </svg>
+              <div class="grafica-datos">
+                <strong>Dom:</strong> $(-\infty, \infty)$<br/>
+                <strong>Ran:</strong> $[0, \infty)$<br/>
+                <strong>Forma:</strong> Parábola con vértice en $(0,0)$.
+              </div>
+            </div>
+
+            <!-- 4. Cúbica -->
+            <div class="grafica-card">
+              <h4>4. Función Cúbica</h4>
+              <div class="grafica-ecuacion">$f(x) = x^3$</div>
+              <svg class="svg-plano" viewBox="0 0 160 130" aria-label="Gráfica función cúbica">
+                <line x1="10" y1="65" x2="150" y2="65" stroke="#94a3b8" stroke-width="1.2"/>
+                <line x1="80" y1="10" x2="80" y2="120" stroke="#94a3b8" stroke-width="1.2"/>
+                <path d="M 45 120 C 65 65, 95 65, 115 10" fill="none" stroke="#1269A8" stroke-width="2.5"/>
+                <circle cx="80" cy="65" r="3.5" fill="#F7D615" stroke="#1269A8" stroke-width="1.5"/>
+              </svg>
+              <div class="grafica-datos">
+                <strong>Dom:</strong> $(-\infty, \infty)$<br/>
+                <strong>Ran:</strong> $(-\infty, \infty)$<br/>
+                <strong>Forma:</strong> Curva en "S" con inflexión en $(0,0)$.
+              </div>
+            </div>
+
+            <!-- 5. Raíz Cuadrada -->
+            <div class="grafica-card">
+              <h4>5. Función Raíz Cuadrada</h4>
+              <div class="grafica-ecuacion">$f(x) = \sqrt{x}$</div>
+              <svg class="svg-plano" viewBox="0 0 160 130" aria-label="Gráfica función raíz cuadrada">
+                <line x1="15" y1="100" x2="150" y2="100" stroke="#94a3b8" stroke-width="1.2"/>
+                <line x1="35" y1="10" x2="35" y2="120" stroke="#94a3b8" stroke-width="1.2"/>
+                <path d="M 35 100 Q 55 45 140 25" fill="none" stroke="#1269A8" stroke-width="2.5"/>
+                <circle cx="35" cy="100" r="3.5" fill="#F7D615" stroke="#1269A8" stroke-width="1.5"/>
+              </svg>
+              <div class="grafica-datos">
+                <strong>Dom:</strong> $[0, \infty)$<br/>
+                <strong>Ran:</strong> $[0, \infty)$<br/>
+                <strong>Forma:</strong> Media parábola horizontal en I cuadrante.
+              </div>
+            </div>
+
+            <!-- 6. Raíz Cúbica -->
+            <div class="grafica-card">
+              <h4>6. Función Raíz Cúbica</h4>
+              <div class="grafica-ecuacion">$f(x) = \sqrt[3]{x}$</div>
+              <svg class="svg-plano" viewBox="0 0 160 130" aria-label="Gráfica función raíz cúbica">
+                <line x1="10" y1="65" x2="150" y2="65" stroke="#94a3b8" stroke-width="1.2"/>
+                <line x1="80" y1="10" x2="80" y2="120" stroke="#94a3b8" stroke-width="1.2"/>
+                <path d="M 15 95 C 75 88, 85 42, 145 35" fill="none" stroke="#1269A8" stroke-width="2.5"/>
+                <circle cx="80" cy="65" r="3.5" fill="#F7D615" stroke="#1269A8" stroke-width="1.5"/>
+              </svg>
+              <div class="grafica-datos">
+                <strong>Dom:</strong> $(-\infty, \infty)$<br/>
+                <strong>Ran:</strong> $(-\infty, \infty)$<br/>
+                <strong>Forma:</strong> Tangente vertical en $(0,0)$, simétrica al origen.
+              </div>
+            </div>
+
+            <!-- 7. Valor Absoluto -->
+            <div class="grafica-card">
+              <h4>7. Función Valor Absoluto</h4>
+              <div class="grafica-ecuacion">$f(x) = |x|$</div>
+              <svg class="svg-plano" viewBox="0 0 160 130" aria-label="Gráfica función valor absoluto">
+                <line x1="10" y1="105" x2="150" y2="105" stroke="#94a3b8" stroke-width="1.2"/>
+                <line x1="80" y1="10" x2="80" y2="120" stroke="#94a3b8" stroke-width="1.2"/>
+                <polyline points="20,45 80,105 140,45" fill="none" stroke="#1269A8" stroke-width="2.5"/>
+                <circle cx="80" cy="105" r="3.5" fill="#F7D615" stroke="#1269A8" stroke-width="1.5"/>
+              </svg>
+              <div class="grafica-datos">
+                <strong>Dom:</strong> $(-\infty, \infty)$<br/>
+                <strong>Ran:</strong> $[0, \infty)$<br/>
+                <strong>Forma:</strong> "V" con vértice angular en $(0,0)$.
+              </div>
+            </div>
+
+            <!-- 8. Recíproca / Racional -->
+            <div class="grafica-card">
+              <h4>8. Función Recíproca</h4>
+              <div class="grafica-ecuacion">$f(x) = \dfrac{1}{x}$</div>
+              <svg class="svg-plano" viewBox="0 0 160 130" aria-label="Gráfica función recíproca">
+                <line x1="10" y1="65" x2="150" y2="65" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <line x1="80" y1="10" x2="80" y2="120" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <path d="M 86 15 Q 92 58 145 60" fill="none" stroke="#1269A8" stroke-width="2.5"/>
+                <path d="M 15 70 Q 68 72 74 115" fill="none" stroke="#1269A8" stroke-width="2.5"/>
+              </svg>
+              <div class="grafica-datos">
+                <strong>Dom:</strong> $(-\infty, 0) \cup (0, \infty)$<br/>
+                <strong>Ran:</strong> $(-\infty, 0) \cup (0, \infty)$<br/>
+                <strong>Forma:</strong> Hipérbola con asíntotas $x=0$, $y=0$.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PESTAÑA 2: EJEMPLOS ==================== -->
+      <section id="ejemplos" class="tab-panel" role="tabpanel">
+        <h2 class="section-title">Ejemplos Resueltos Paso a Paso</h2>
+        <p class="section-intro">
+          Estudia los 15 ejemplos resueltos divididos en tres niveles. Observa cómo se combinan el análisis algebraico de restricciones y el reconocimiento de la forma gráfica.
+        </p>
+
+        <!-- NIVEL BÁSICO -->
+        <div class="nivel-header"><span class="nivel-tag">Nivel Básico (1 – 5)</span></div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo B1</span> Determina si el conjunto de pares ordenados $R = \{(-2, 4), (0, 1), (3, 4), (5, -1)\}$ define una función, e indica su dominio y rango.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Revisar las primeras coordenadas (entradas $x$): $-2, 0, 3, 5$. Ningún valor de $x$ se repite con imágenes distintas.</p>
+            <p><strong>Paso 2:</strong> Aunque $y = 4$ aparece dos veces (para $x = -2$ y $x = 3$), cada $x$ tiene una única imagen, por lo que <strong>sí es función</strong>.</p>
+            <p><strong>Paso 3:</strong> Listar conjuntos finitos: $\text{Dom}(R) = \{-2, 0, 3, 5\}$ y $\text{Ran}(R) = \{-1, 1, 4\}$.</p>
+            <span class="resultado-final">Respuesta: Sí es función; Dom = {-2, 0, 3, 5}, Ran = {-1, 1, 4}.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo B2</span> Halla el dominio natural de la función racional $f(x) = \dfrac{3x - 5}{2x + 8}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Identificar la restricción: el denominador no puede ser cero.</p>
+            <p>$$2x + 8 \neq 0 \implies 2x \neq -8 \implies x \neq -4$$</p>
+            <p><strong>Paso 2:</strong> Expresar el dominio en notación de intervalos excluyendo $x = -4$.</p>
+            <span class="resultado-final">Respuesta: Dom(f) = (-∞, -4) ∪ (-4, ∞).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo B3</span> Encuentra el dominio de $g(x) = \sqrt{4x - 12}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Como el índice de la raíz es par ($2$), el radicando debe ser mayor o igual que cero:</p>
+            <p>$$4x - 12 \ge 0 \implies 4x \ge 12 \implies x \ge 3$$</p>
+            <p><strong>Paso 2:</strong> Escribir el conjunto solución en intervalo cerrado por la izquierda.</p>
+            <span class="resultado-final">Respuesta: Dom(g) = [3, ∞).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo B4</span> Identifica la función madre, el dominio y el rango de $h(x) = |x| + 4$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> La forma básica es la <strong>función valor absoluto</strong> $y = |x|$ (gráfica en "V"), desplazada $4$ unidades hacia arriba.</p>
+            <p><strong>Paso 2:</strong> El dominio no sufre restricciones: $\text{Dom}(h) = (-\infty, \infty)$.</p>
+            <p><strong>Paso 3:</strong> Como $|x| \ge 0$ para todo $x \in \mathbb{R}$, sumando $4$ resulta $|x| + 4 \ge 4$.</p>
+            <span class="resultado-final">Respuesta: Forma básica |x|; Dom(h) = (-∞, ∞); Ran(h) = [4, ∞).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo B5</span> Dada $f(x) = 2x^2 - 3x + 1$, evalúa $f(-2)$ y $f(a + 1)$ simplificado.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Evaluar en $x = -2$: $f(-2) = 2(-2)^2 - 3(-2) + 1 = 2(4) + 6 + 1 = 15$.</p>
+            <p><strong>Paso 2:</strong> Evaluar en $x = a + 1$:</p>
+            <p>$$f(a+1) = 2(a+1)^2 - 3(a+1) + 1 = 2(a^2 + 2a + 1) - 3a - 3 + 1 = 2a^2 + a$$</p>
+            <span class="resultado-final">Respuesta: f(-2) = 15; f(a + 1) = 2a² + a.</span>
+          </div>
+        </div>
+
+        <!-- NIVEL INTERMEDIO -->
+        <div class="nivel-header"><span class="nivel-tag intermedio">Nivel Intermedio (6 – 10)</span></div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo I1</span> Determina el dominio de $f(x) = \dfrac{x + 1}{x^2 - 5x - 14}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Factorizar el denominador e igualar a cero para hallar los valores prohibidos:</p>
+            <p>$$x^2 - 5x - 14 = (x - 7)(x + 2) = 0 \implies x = 7 \text{ o } x = -2$$</p>
+            <p><strong>Paso 2:</strong> Excluir ambos puntos de la recta real en orden creciente.</p>
+            <span class="resultado-final">Respuesta: Dom(f) = (-∞, -2) ∪ (-2, 7) ∪ (7, ∞).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo I2</span> Halla el dominio y el rango de $g(x) = 5 - \sqrt{9 - x^2}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1 (Dominio):</strong> Exigir $9 - x^2 \ge 0 \implies x^2 \le 9 \implies -3 \le x \le 3$. Así, $\text{Dom}(g) = [-3, 3]$.</p>
+            <p><strong>Paso 2 (Rango):</strong> La expresión $\sqrt{9 - x^2}$ representa la mitad superior de una circunferencia de radio $3$, por lo que $0 \le \sqrt{9 - x^2} \le 3$.</p>
+            <p><strong>Paso 3:</strong> Multiplicar por $-1$ y sumar $5$: $-3 \le -\sqrt{9 - x^2} \le 0 \implies 2 \le 5 - \sqrt{9 - x^2} \le 5$.</p>
+            <span class="resultado-final">Respuesta: Dom(g) = [-3, 3]; Ran(g) = [2, 5].</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo I3</span> Encuentra el rango de la función cuadrática $f(x) = -2x^2 + 8x - 3$ sin graficar.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Identificar que es una parábola ($f(x) = x^2$ transformada) con coeficiente principal $a = -2 &lt; 0$, por lo que abre hacia abajo y tiene un máximo en su vértice.</p>
+            <p><strong>Paso 2:</strong> Calcular la coordenada $h$ del vértice: $h = -\frac{b}{2a} = -\frac{8}{2(-2)} = 2$.</p>
+            <p><strong>Paso 3:</strong> Evaluar $k = f(2) = -2(2)^2 + 8(2) - 3 = -8 + 16 - 3 = 5$.</p>
+            <span class="resultado-final">Respuesta: Ran(f) = (-∞, 5].</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo I4</span> Determina el dominio y el rango de la función racional $h(x) = \dfrac{2x - 1}{x + 3}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1 (Dominio):</strong> $x + 3 \neq 0 \implies x \neq -3$. Entonces $\text{Dom}(h) = (-\infty, -3) \cup (-3, \infty)$.</p>
+            <p><strong>Paso 2 (Rango):</strong> Despejar $x$ en términos de $y$ ($y = \frac{2x-1}{x+3}$):</p>
+            <p>$$y(x + 3) = 2x - 1 \implies xy + 3y = 2x - 1 \implies x(y - 2) = -3y - 1 \implies x = \frac{-3y - 1}{y - 2}$$</p>
+            <p><strong>Paso 3:</strong> $x$ existe en $\mathbb{R}$ siempre que $y - 2 \neq 0 \implies y \neq 2$ (asíntota horizontal de la forma básica $1/x$).</p>
+            <span class="resultado-final">Respuesta: Dom(h) = (-∞, -3) ∪ (-3, ∞); Ran(h) = (-∞, 2) ∪ (2, ∞).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo I5</span> Dada la función definida por partes $f(x) = \begin{cases} x^2, &amp; \text{si } x &lt; 1 \\ 2x + 1, &amp; \text{si } x \ge 1 \end{cases}$, determina su dominio, su rango y las dos formas básicas que la componen.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1 (Formas básicas):</strong> Para $x &lt; 1$ es una rama parabólica ($y = x^2$); para $x \ge 1$ es una semirrecta lineal ($y = x$ transformada).</p>
+            <p><strong>Paso 2 (Dominio):</strong> $(-\infty, 1) \cup [1, \infty) = (-\infty, \infty)$.</p>
+            <p><strong>Paso 3 (Rango):</strong> Para $x &lt; 1$, $x^2 \in [0, \infty)$. Para $x \ge 1$, $2x + 1 \in [3, \infty)$. La unión $[0, \infty) \cup [3, \infty)$ es $[0, \infty)$.</p>
+            <span class="resultado-final">Respuesta: Dom(f) = (-∞, ∞); Ran(f) = [0, ∞).</span>
+          </div>
+        </div>
+
+        <!-- NIVEL AVANZADO -->
+        <div class="nivel-header"><span class="nivel-tag avanzado">Nivel Avanzado (11 – 15)</span></div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo A1</span> <strong>(Intersección de dominio radical y racional)</strong> Encuentra el dominio de $f(x) = \dfrac{\sqrt{2x + 6}}{x^2 - 4}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Condición del numerador (radical par): $2x + 6 \ge 0 \implies x \ge -3$, es decir, $[-3, \infty)$.</p>
+            <p><strong>Paso 2:</strong> Condición del denominador: $x^2 - 4 \neq 0 \implies x \neq -2$ y $x \neq 2$.</p>
+            <p><strong>Paso 3:</strong> Intersecar $[-3, \infty)$ con $\mathbb{R} \setminus \{-2, 2\}$. Como ambos valores prohibidos son mayores que $-3$, parten el intervalo en tres subintervalos.</p>
+            <span class="resultado-final">Respuesta: Dom(f) = [-3, -2) ∪ (-2, 2) ∪ (2, ∞).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo A2</span> <strong>(Desigualdad racional dentro de raíz cuadrada)</strong> Determina el dominio natural de $g(x) = \sqrt{\dfrac{x - 3}{x + 2}}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Exigir $\dfrac{x - 3}{x + 2} \ge 0$ con $x \neq -2$.</p>
+            <p><strong>Paso 2:</strong> Puntos críticos: $x = 3$ (cerrado, hace cero al numerador) y $x = -2$ (abierto, anula al denominador).</p>
+            <p><strong>Paso 3:</strong> Análisis de signos por intervalos:
+              <br/>&bull; Si $x &lt; -2$ (ej. $x = -3$): $\frac{-6}{-1} = +6 &gt; 0$ (Cumple).
+              <br/>&bull; Si $-2 &lt; x &lt; 3$ (ej. $x = 0$): $\frac{-3}{2} &lt; 0$ (No cumple).
+              <br/>&bull; Si $x \ge 3$ (ej. $x = 4$): $\frac{1}{6} &gt; 0$ (Cumple).</p>
+            <span class="resultado-final">Respuesta: Dom(g) = (-∞, -2) ∪ [3, ∞).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo A3</span> <strong>(Combinación de radical en denominador y logaritmo)</strong> Halla el dominio de $h(x) = \dfrac{\ln(5 - x)}{\sqrt{x + 1}}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Argumento del logaritmo positivo: $5 - x &gt; 0 \implies x &lt; 5$.</p>
+            <p><strong>Paso 2:</strong> Radical par en el denominador estrictamente positivo: $x + 1 &gt; 0 \implies x &gt; -1$.</p>
+            <p><strong>Paso 3:</strong> Intersecar ambas condiciones: $-1 &lt; x &lt; 5$.</p>
+            <span class="resultado-final">Respuesta: Dom(h) = (-1, 5).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo A4</span> <strong>(Rango de función racional cuadrática)</strong> Determina el dominio y el rango de $f(x) = \dfrac{x^2}{x^2 + 4}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1 (Dominio):</strong> Como $x^2 + 4 \ge 4 &gt; 0$ para todo $x \in \mathbb{R}$, no hay división entre cero: $\text{Dom}(f) = (-\infty, \infty)$.</p>
+            <p><strong>Paso 2 (Rango por acotación):</strong> Como $x^2 \ge 0$, entonces $f(x) = \frac{x^2}{x^2+4} \ge 0$ (alcanzando $0$ cuando $x = 0$).</p>
+            <p><strong>Paso 3:</strong> Reescribir $f(x) = \frac{x^2 + 4 - 4}{x^2 + 4} = 1 - \frac{4}{x^2 + 4}$. Como $\frac{4}{x^2 + 4} &gt; 0$ para todo $x$, siempre se cumple $f(x) &lt; 1$.</p>
+            <span class="resultado-final">Respuesta: Dom(f) = (-∞, ∞); Ran(f) = [0, 1).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo A5</span> <strong>(Dominio de función compuesta)</strong> Dadas $f(x) = \sqrt{x - 1}$ y $g(x) = \dfrac{1}{x - 4}$, construye $(f \circ g)(x)$ y determina su dominio exacto.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Por definición, $\text{Dom}(f \circ g) = \{x \in \text{Dom}(g) \mid g(x) \in \text{Dom}(f)\}$.</p>
+            <p><strong>Paso 2:</strong> $x \in \text{Dom}(g) \implies x \neq 4$. Además, $g(x) \in \text{Dom}(f) \implies \frac{1}{x - 4} \ge 1$.</p>
+            <p><strong>Paso 3:</strong> Resolver la desigualdad: $\frac{1}{x - 4} - 1 \ge 0 \implies \frac{5 - x}{x - 4} \ge 0$. Los puntos críticos son $x = 4$ (abierto) y $x = 5$ (cerrado). Probando $x = 4.5$: $\frac{0.5}{0.5} = +1 &gt; 0$.</p>
+            <span class="resultado-final">Respuesta: (f ∘ g)(x) = √((5 - x)/(x - 4)); Dom(f ∘ g) = (4, 5].</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PESTAÑA 3: EJERCICIOS ==================== -->
+      <section id="ejercicios" class="tab-panel" role="tabpanel">
+        <h2 class="section-title">Ejercicios Prácticos Progresivos</h2>
+        <p class="section-intro">
+          Resuelve cada ejercicio en tu cuaderno identificando primero la forma básica involucrada y las restricciones algebraicas. Luego verifica tu respuesta.
+        </p>
+
+        <!-- BÁSICOS -->
+        <div class="nivel-header"><span class="nivel-tag">Nivel Básico (1 – 5)</span></div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 1</span> Indica cuál de las siguientes ecuaciones NO define a $y$ como función de $x$: a) $y = x^3 - 2$, b) $x^2 + y^2 = 16$, c) $y = \sqrt[3]{x}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>En $x^2 + y^2 = 16$, al despejar $y = \pm\sqrt{16 - x^2}$ se obtienen dos valores de $y$ para cada $x \in (-4, 4)$ (falla la prueba de la recta vertical).</p>
+            <span class="resultado-final">Resultado: b) x² + y² = 16 no es función.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 2</span> Halla el dominio de $f(x) = \dfrac{7}{3x - 15}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$3x - 15 \neq 0 \implies x \neq 5$.</p>
+            <span class="resultado-final">Resultado: Dom(f) = (-∞, 5) ∪ (5, ∞).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 3</span> Determina el dominio y el rango de $g(x) = \sqrt{x + 6}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$x + 6 \ge 0 \implies x \ge -6$. Como la raíz cuadrada principal es no negativa, $g(x) \ge 0$.</p>
+            <span class="resultado-final">Resultado: Dom(g) = [-6, ∞); Ran(g) = [0, ∞).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 4</span> Asocia cada función con la forma de su gráfica básica: a) $f(x) = -7$, b) $g(x) = \dfrac{1}{x - 2}$, c) $h(x) = (x + 1)^3$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>a) Función constante (recta horizontal); b) Función recíproca (hipérbola desplazada); c) Función cúbica (curva en "S").</p>
+            <span class="resultado-final">Resultado: a) Constante; b) Recíproca; c) Cúbica.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 5</span> Halla el dominio y el rango de $p(x) = \sqrt[3]{2x - 9}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>Las raíces de índice impar están definidas para todo número real y cubren todos los reales.</p>
+            <span class="resultado-final">Resultado: Dom(p) = (-∞, ∞); Ran(p) = (-∞, ∞).</span>
+          </div>
+        </div>
+
+        <!-- INTERMEDIOS -->
+        <div class="nivel-header"><span class="nivel-tag intermedio">Nivel Intermedio (6 – 10)</span></div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 6</span> Encuentra el dominio de $f(x) = \dfrac{2x}{x^2 - 9} + \sqrt{x + 4}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$x + 4 \ge 0 \implies x \ge -4$, y $x^2 - 9 \neq 0 \implies x \neq -3, 3$. Intersecando:</p>
+            <span class="resultado-final">Resultado: Dom(f) = [-4, -3) ∪ (-3, 3) ∪ (3, ∞).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 7</span> Determina el dominio y el rango de $g(x) = 3|x - 2| - 5$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>Forma básica $|x|$ con vértice en $(2, -5)$ abierta hacia arriba. Como $|x - 2| \ge 0$, $3|x - 2| - 5 \ge -5$.</p>
+            <span class="resultado-final">Resultado: Dom(g) = (-∞, ∞); Ran(g) = [-5, ∞).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 8</span> Halla el dominio de $h(x) = \dfrac{x - 1}{\sqrt{10 - 2x}}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>Por estar en el denominador, el radicando debe ser estrictamente positivo: $10 - 2x &gt; 0 \implies 2x &lt; 10 \implies x &lt; 5$.</p>
+            <span class="resultado-final">Resultado: Dom(h) = (-∞, 5).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 9</span> Calcula el rango de $q(x) = x^2 - 6x + 11$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>Completando cuadrado: $q(x) = (x - 3)^2 + 2$. Vértice en $(3, 2)$ y abre hacia arriba ($a = 1 &gt; 0$).</p>
+            <span class="resultado-final">Resultado: Ran(q) = [2, ∞).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 10</span> Determina el dominio y el rango de $r(x) = \dfrac{4x + 5}{2x - 6}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>Denominador: $2x - 6 \neq 0 \implies x \neq 3$. Despejando $x = \frac{6y + 5}{2y - 4} \implies 2y - 4 \neq 0 \implies y \neq 2$.</p>
+            <span class="resultado-final">Resultado: Dom(r) = (-∞, 3) ∪ (3, ∞); Ran(r) = (-∞, 2) ∪ (2, ∞).</span>
+          </div>
+        </div>
+
+        <!-- AVANZADOS -->
+        <div class="nivel-header"><span class="nivel-tag avanzado">Nivel Avanzado (11 – 15)</span></div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 11</span> Encuentra el dominio natural de $f(x) = \sqrt{x^2 - 2x - 15}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>Factorizar: $(x - 5)(x + 3) \ge 0$. La parábola abre hacia arriba y es no negativa fuera de sus raíces $x = -3$ y $x = 5$.</p>
+            <span class="resultado-final">Resultado: Dom(f) = (-∞, -3] ∪ [5, ∞).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 12</span> Halla el dominio de $g(x) = \sqrt{\dfrac{x + 4}{1 - x}}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$\frac{x + 4}{1 - x} \ge 0$ con $x \neq 1$. Puntos críticos $x = -4$ (cerrado) y $x = 1$ (abierto). En $x = 0$, $\frac{4}{1} &gt; 0$.</p>
+            <span class="resultado-final">Resultado: Dom(g) = [-4, 1).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 13</span> Determina el dominio y el rango de $h(x) = \dfrac{|x|}{x}$. (Función Signo).</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$x \neq 0 \implies \text{Dom}(h) = (-\infty, 0) \cup (0, \infty)$. Si $x &gt; 0$, $\frac{x}{x} = 1$; si $x &lt; 0$, $\frac{-x}{x} = -1$.</p>
+            <span class="resultado-final">Resultado: Dom(h) = (-∞, 0) ∪ (0, ∞); Ran(h) = {-1, 1}.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 14</span> Dadas $f(x) = \dfrac{1}{x + 2}$ y $g(x) = \sqrt{x - 3}$, halla el dominio de $(f \circ g)(x)$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$x \in \text{Dom}(g) \implies x \ge 3$. Además $g(x) \neq -2 \implies \sqrt{x - 3} \neq -2$, lo cual siempre es cierto pues $\sqrt{x - 3} \ge 0$.</p>
+            <span class="resultado-final">Resultado: Dom(f ∘ g) = [3, ∞).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 15</span> Determina el dominio y el rango de $k(x) = \dfrac{6}{x^2 + 3}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>Denominador siempre $\ge 3 &gt; 0 \implies \text{Dom}(k) = (-\infty, \infty)$. El máximo de $k(x)$ ocurre cuando el denominador es mínimo ($x = 0 \implies k(0) = 2$), y cuando $|x| \to \infty$, $k(x) \to 0^+$.</p>
+            <span class="resultado-final">Resultado: Dom(k) = (-∞, ∞); Ran(k) = (0, 2].</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PESTAÑA 4: REFLEXIÓN ==================== -->
+      <section id="reflexion" class="tab-panel" role="tabpanel">
+        <h2 class="section-title">Preguntas de Reflexión Crítica</h2>
+        <p class="section-intro">
+          Argumenta cada planteamiento con rigor matemático. Estas preguntas conectan la manipulación algebraica con la interpretación geométrica.
+        </p>
+
+        <div class="reflexion-card">
+          <h4>1. Dominio algebraico frente a dominio contextual</h4>
+          <p>
+            El área de un cuadrado de lado $x$ se modela mediante $A(x) = x^2$. Aunque la función madre cuadrática tiene dominio $(-\infty, \infty)$, ¿cuál es el dominio real de $A(x)$ como modelo geométrico y cómo cambia su rango?
+          </p>
+          <div class="pista-reflexion">Enfoque de análisis: Distingue entre dominio natural de una fórmula y dominio restringido por condiciones físicas o geométricas ($x &gt; 0$).</div>
+        </div>
+
+        <div class="reflexion-card">
+          <h4>2. ¿Por qué $f(x) = \dfrac{x^2 - 4}{x - 2}$ y $g(x) = x + 2$ NO son la misma función?</h4>
+          <p>
+            Al factorizar el numerador de $f(x)$ y simplificar $(x - 2)$, parece obtenerse $x + 2$. Sin embargo, sus gráficas difieren en un punto crucial. Explica cuál es la diferencia en sus dominios, sus rangos y su representación gráfica.
+          </p>
+          <div class="pista-reflexion">Enfoque de análisis: Evalúa qué ocurre exactamente en $x = 2$ (discontinuidad removible o hueco en $(2, 4)$).</div>
+        </div>
+
+        <div class="reflexion-card">
+          <h4>3. Simetría y comportamiento en el origen: $f(x) = x^3$ frente a $g(x) = \sqrt[3]{x}$</h4>
+          <p>
+            Ambas funciones tienen dominio $(-\infty, \infty)$ y rango $(-\infty, \infty)$, y son simétricas respecto al origen. ¿En qué se diferencia la inclinación de sus gráficas al cruzar el punto $(0, 0)$ y qué relación geométrica guardan ambas curvas respecto a la recta identidad $y = x$?
+          </p>
+          <div class="pista-reflexion">Enfoque de análisis: Una es la función inversa de la otra; observa el intercambio entre tangente horizontal y tangente vertical en $(0,0)$.</div>
+        </div>
+
+        <div class="reflexion-card">
+          <h4>4. Prueba de la Recta Horizontal vs. Prueba de la Recta Vertical</h4>
+          <p>
+            La función cuadrática $f(x) = x^2$ aprueba la prueba de la recta vertical, pero falla la prueba de la recta horizontal. ¿Qué implica esto sobre la existencia de su función inversa en todo $\mathbb{R}$ y por qué $g(x) = \sqrt{x}$ tiene como dominio $[0, \infty)$ en lugar de $(-\infty, \infty)$?
+          </p>
+          <div class="pista-reflexion">Enfoque de análisis: Relaciona la inyectividad (uno a uno) con la restricción de dominio necesaria para definir una inversa.</div>
+        </div>
+      </section>
+
+      <!-- ==================== PESTAÑA 5: EVALUACIÓN ==================== -->
+      <section id="evaluacion" class="tab-panel" role="tabpanel">
+        <h2 class="section-title">Evaluación Formativa de Comprobación</h2>
+        <p class="section-intro">
+          Resuelve los siguientes 6 reactivos integradores sin consultar tus apuntes. Luego despliega cada solución paso a paso para verificar tu razonamiento.
+        </p>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Reactivo 1 (Conceptual)</span> Determina si la siguiente afirmación es verdadera o falsa y justifica: <em>"Toda función cuyo dominio es $(-\infty, \infty)$ tiene también como rango $(-\infty, \infty)$."</em></div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar / Ocultar solución</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> La afirmación es <strong>FALSA</strong>.</p>
+            <p><strong>Paso 2:</strong> Contraejemplos directos de nuestras funciones básicas: $f(x) = x^2$, $g(x) = |x|$ y $h(x) = c$ tienen dominio $(-\infty, \infty)$, pero sus rangos son $[0, \infty)$, $[0, \infty)$ y $\{c\}$, respectivamente.</p>
+            <span class="resultado-final">Respuesta: Falsa (contraejemplo: f(x) = x² tiene Ran = [0, ∞)).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Reactivo 2 (Conceptual)</span> Observa el comportamiento de $f(x) = \dfrac{1}{x^2}$. A partir de la función recíproca básica, deduce su dominio, su rango y su simetría.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar / Ocultar solución</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1 (Dominio):</strong> $x^2 \neq 0 \implies x \neq 0 \implies \text{Dom}(f) = (-\infty, 0) \cup (0, \infty)$.</p>
+            <p><strong>Paso 2 (Rango):</strong> Como $x^2 &gt; 0$ para todo $x \neq 0$, el cociente $\frac{1}{x^2}$ siempre es estrictamente positivo: $\text{Ran}(f) = (0, \infty)$.</p>
+            <p><strong>Paso 3 (Simetría):</strong> $f(-x) = \frac{1}{(-x)^2} = f(x)$, por lo que es par (simétrica respecto al eje $y$, con ambas ramas en los cuadrantes I y II).</p>
+            <span class="resultado-final">Respuesta: Dom = (-∞, 0) ∪ (0, ∞); Ran = (0, ∞); simétrica al eje y.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Reactivo 3 (Aplicación)</span> Halla el dominio natural de $f(x) = \dfrac{\sqrt{12 - 3x}}{x^2 + x - 6}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar / Ocultar solución</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1 (Numerador):</strong> $12 - 3x \ge 0 \implies 12 \ge 3x \implies x \le 4$, es decir, $(-\infty, 4]$.</p>
+            <p><strong>Paso 2 (Denominador):</strong> $x^2 + x - 6 = (x + 3)(x - 2) \neq 0 \implies x \neq -3$ y $x \neq 2$.</p>
+            <p><strong>Paso 3 (Intersección):</strong> Ambos valores excluidos pertenecen a $(-\infty, 4]$.</p>
+            <span class="resultado-final">Respuesta: Dom(f) = (-∞, -3) ∪ (-3, 2) ∪ (2, 4].</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Reactivo 4 (Aplicación)</span> Determina el dominio y el rango de $g(x) = -2\sqrt{x - 1} + 7$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar / Ocultar solución</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1 (Dominio):</strong> $x - 1 \ge 0 \implies x \ge 1 \implies \text{Dom}(g) = [1, \infty)$.</p>
+            <p><strong>Paso 2 (Rango):</strong> Partiendo de $\sqrt{x - 1} \ge 0$, multiplicamos por $-2$ (invirtiendo la desigualdad): $-2\sqrt{x - 1} \le 0$.</p>
+            <p><strong>Paso 3:</strong> Sumando $7$: $-2\sqrt{x - 1} + 7 \le 7$.</p>
+            <span class="resultado-final">Respuesta: Dom(g) = [1, ∞); Ran(g) = (-∞, 7].</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Reactivo 5 (Análisis de Gráfica por Partes)</span> Sea $h(x) = \begin{cases} -3, &amp; \text{si } x \le -1 \\ x^2, &amp; \text{si } -1 &lt; x &lt; 2 \\ x + 2, &amp; \text{si } x \ge 2 \end{cases}$. Identifica las 3 funciones básicas que intervienen, calcula $h(-1) + h(0) + h(2)$ y determina el rango de $h$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar / Ocultar solución</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1 (Formas básicas):</strong> Constante ($y = -3$), cuadrática ($y = x^2$) y lineal/identidad ($y = x + 2$).</p>
+            <p><strong>Paso 2 (Evaluación):</strong> $h(-1) = -3$; $h(0) = 0^2 = 0$; $h(2) = 2 + 2 = 4$. Suma: $-3 + 0 + 4 = 1$.</p>
+            <p><strong>Paso 3 (Rango):</strong> Tramo 1 aporta $\{-3\}$; Tramo 2 ($-1 &lt; x &lt; 2$) cubre $[0, 4)$; Tramo 3 ($x \ge 2$) cubre $[4, \infty)$. La unión es $\{-3\} \cup [0, \infty)$.</p>
+            <span class="resultado-final">Respuesta: Suma = 1; Ran(h) = {-3} ∪ [0, ∞).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Reactivo 6 (Síntesis)</span> Encuentra el dominio de $p(x) = \sqrt{\dfrac{x^2 - 1}{x}}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar / Ocultar solución</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Factorizar el numerador: $\dfrac{(x - 1)(x + 1)}{x} \ge 0$ con $x \neq 0$.</p>
+            <p><strong>Paso 2:</strong> Puntos críticos en orden: $x = -1$ (cerrado), $x = 0$ (abierto), $x = 1$ (cerrado).</p>
+            <p><strong>Paso 3:</strong> Evaluar signos en cada región:
+              <br/>&bull; $x &lt; -1$ (ej. $-2$): $\frac{(-3)(-1)}{-2} = -\frac{3}{2} &lt; 0$ (No).
+              <br/>&bull; $-1 \le x &lt; 0$ (ej. $-0.5$): $\frac{(-1.5)(0.5)}{-0.5} = +1.5 &gt; 0$ (Sí).
+              <br/>&bull; $0 &lt; x &lt; 1$ (ej. $0.5$): $\frac{(-0.5)(1.5)}{0.5} = -1.5 &lt; 0$ (No).
+              <br/>&bull; $x \ge 1$ (ej. $2$): $\frac{(1)(3)}{2} = +1.5 &gt; 0$ (Sí).</p>
+            <span class="resultado-final">Respuesta: Dom(p) = [-1, 0) ∪ [1, ∞).</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Navegación Inferior entre Pestañas -->
+    <footer class="footer-nav">
+      <button class="btn-nav-step" id="btnPrev" type="button" onclick="cambiarPaso(-1)" disabled>&larr; Sección anterior</button>
+      <span class="progreso-texto" id="progresoTexto">Sección 1 de 5: Teoría</span>
+      <button class="btn-nav-step" id="btnNext" type="button" onclick="cambiarPaso(1)">Siguiente sección &rarr;</button>
+    </footer>
+  </div>
+
+  <script>
+    const ordenPestanas = ['teoria', 'ejemplos', 'ejercicios', 'reflexion', 'evaluacion'];
+    const nombresPestanas = [
+      'Sección 1 de 5: Teoría',
+      'Sección 2 de 5: Ejemplos',
+      'Sección 3 de 5: Ejercicios',
+      'Sección 4 de 5: Reflexión',
+      'Sección 5 de 5: Evaluación'
+    ];
+    let indiceActual = 0;
+
+    function activarPestana(idTab) {
+      const botones = document.querySelectorAll('.tab-btn');
+      const paneles = document.querySelectorAll('.tab-panel');
+
+      botones.forEach((btn) => {
+        const esActiva = btn.dataset.tab === idTab;
+        btn.classList.toggle('active', esActiva);
+        btn.setAttribute('aria-selected', esActiva ? 'true' : 'false');
+      });
+
+      paneles.forEach((panel) => {
+        panel.classList.toggle('active', panel.id === idTab);
+      });
+
+      indiceActual = ordenPestanas.indexOf(idTab);
+      document.getElementById('btnPrev').disabled = indiceActual === 0;
+      document.getElementById('btnNext').disabled = indiceActual === ordenPestanas.length - 1;
+      document.getElementById('progresoTexto').textContent = nombresPestanas[indiceActual];
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => activarPestana(btn.dataset.tab));
+    });
+
+    function cambiarPaso(delta) {
+      const nuevoIndice = indiceActual + delta;
+      if (nuevoIndice >= 0 && nuevoIndice < ordenPestanas.length) {
+        activarPestana(ordenPestanas[nuevoIndice]);
+        document.getElementById('pizarra').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleSolucion(boton) {
+      const caja = boton.nextElementSibling;
+      const visible = caja.classList.toggle('visible');
+      if (boton.textContent.includes('procedimiento')) {
+        boton.textContent = visible ? 'Ocultar procedimiento' : 'Mostrar procedimiento';
+      } else if (boton.textContent.includes('respuesta')) {
+        boton.textContent = visible ? 'Ocultar respuesta' : 'Ver respuesta y verificación';
+      } else {
+        boton.textContent = visible ? 'Ocultar solución' : 'Mostrar / Ocultar solución';
+      }
+    }
+
+    function togglePantallaCompleta() {
+      const pizarra = document.getElementById('pizarra');
+      const btn = document.getElementById('btnFullscreen');
+      if (!document.fullscreenElement) {
+        pizarra.requestFullscreen().then(() => {
+          btn.innerHTML = '&#x2715; Salir de pantalla completa';
+        }).catch(() => {
+          alert('Tu navegador o iframe bloqueó el modo pantalla completa. Asegúrate de incluir allowfullscreen en la etiqueta iframe de Canvas.');
+        });
+      } else {
+        document.exitFullscreen().then(() => {
+          btn.innerHTML = '&#x26F6; Pantalla completa';
+        });
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const btn = document.getElementById('btnFullscreen');
+      if (!document.fullscreenElement) {
+        btn.innerHTML = '&#x26F6; Pantalla completa';
+      }
+    });
+  </script>
+</body>
+</html>
